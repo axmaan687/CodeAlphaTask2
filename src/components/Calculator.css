@@ -1,0 +1,38 @@
+/* ─── Calculator Shell ───────────────────────────── */
+.calculator {
+  position: relative;
+  background: linear-gradient(150deg, #111120, #0d0d1a);
+  border: 1px solid rgba(0, 255, 180, 0.13);
+  border-radius: 22px;
+  padding: 24px;
+  width: 346px;
+  box-shadow:
+    0 0 0 1px rgba(0, 255, 180, 0.04),
+    0 0 50px rgba(0, 255, 180, 0.04),
+    0 30px 80px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+/* ─── Edge Glow ──────────────────────────────────── */
+.calculator__edge-glow {
+  position: absolute;
+  top: -1px;
+  left: 18%;
+  right: 18%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 180, 0.65),
+    transparent
+  );
+}
+
+/* ─── Button Grid ────────────────────────────────── */
+.calculator__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}

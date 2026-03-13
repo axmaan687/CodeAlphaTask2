@@ -1,0 +1,157 @@
+/* ─── Base Button ────────────────────────────────── */
+.btn {
+  position: relative;
+  border-radius: 11px;
+  height: 64px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.1s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid rgba(0, 255, 180, 0.6);
+  outline-offset: 2px;
+}
+
+.btn--wide {
+  grid-column: span 2;
+}
+
+/* ─── Label ──────────────────────────────────────── */
+.btn__label {
+  position: relative;
+  z-index: 2;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+/* ─── Shine overlay ──────────────────────────────── */
+.btn__shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0);
+  transition: background 0.15s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.btn:hover  .btn__shine { background: rgba(255, 255, 255, 0.04); }
+.btn:active .btn__shine { background: rgba(255, 255, 255, 0.08); }
+
+/* ─── Press Animation ────────────────────────────── */
+.btn--pressed {
+  animation: btn-pop 0.22s ease;
+}
+
+@keyframes btn-pop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(0.92) translateY(2px); }
+  100% { transform: scale(1); }
+}
+
+/* ═══════════════════════════════════════════════════
+   VARIANTS
+═══════════════════════════════════════════════════ */
+
+/* ── Number ─────────────────────────────────────── */
+.btn--num {
+  background: linear-gradient(160deg, #1c1c2a, #141422);
+  color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 5px 10px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.btn--num:hover {
+  border-color: rgba(0, 255, 180, 0.22);
+  color: #fff;
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.5),
+    0 0 10px rgba(0, 255, 180, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn--num .btn__label {
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.12);
+}
+
+/* ── Operator ────────────────────────────────────── */
+.btn--op {
+  background: linear-gradient(160deg, #0e2820, #0a1e18);
+  color: #00ffb4;
+  border: 1px solid rgba(0, 255, 180, 0.22);
+  box-shadow:
+    0 5px 10px rgba(0, 0, 0, 0.45),
+    0 0 10px rgba(0, 255, 180, 0.04),
+    inset 0 1px 0 rgba(0, 255, 180, 0.12);
+}
+
+.btn--op:hover {
+  border-color: rgba(0, 255, 180, 0.45);
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(0, 255, 180, 0.14),
+    inset 0 1px 0 rgba(0, 255, 180, 0.18);
+}
+
+.btn--op .btn__label {
+  font-size: 20px;
+  text-shadow: 0 0 12px rgba(0, 255, 180, 0.6);
+}
+
+/* ── Equals ──────────────────────────────────────── */
+.btn--eq {
+  background: linear-gradient(160deg, #00d494, #009966);
+  color: #001a10;
+  border: 1px solid rgba(0, 255, 180, 0.45);
+  box-shadow:
+    0 5px 18px rgba(0, 255, 180, 0.22),
+    0 0 24px rgba(0, 255, 180, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.btn--eq:hover {
+  background: linear-gradient(160deg, #00ffb4, #00cc88);
+  box-shadow:
+    0 5px 24px rgba(0, 255, 180, 0.38),
+    0 0 36px rgba(0, 255, 180, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn--eq .btn__label {
+  font-size: 22px;
+  text-shadow: 0 0 6px rgba(0, 60, 30, 0.3);
+}
+
+/* ── Clear / Utility ─────────────────────────────── */
+.btn--clear {
+  background: linear-gradient(160deg, #2c0e12, #200b0e);
+  color: #ff4466;
+  border: 1px solid rgba(255, 60, 80, 0.22);
+  box-shadow:
+    0 5px 10px rgba(0, 0, 0, 0.45),
+    0 0 8px rgba(255, 60, 80, 0.04),
+    inset 0 1px 0 rgba(255, 60, 80, 0.1);
+}
+
+.btn--clear:hover {
+  border-color: rgba(255, 60, 80, 0.45);
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(255, 60, 80, 0.14);
+}
+
+.btn--clear .btn__label {
+  font-size: 13px;
+  text-shadow: 0 0 10px rgba(255, 60, 80, 0.5);
+}

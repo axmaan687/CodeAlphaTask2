@@ -1,0 +1,49 @@
+/* ─── Grid ───────────────────────────────────────── */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 180, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 180, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Orbs ───────────────────────────────────────── */
+.bg-orb {
+  position: fixed;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 255, 180, 0.07) 0%,
+    transparent 68%
+  );
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: orb-pulse 5s ease-in-out infinite;
+}
+
+.bg-orb--secondary {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 140, 255, 0.04) 0%,
+    transparent 68%
+  );
+  top: 30%;
+  left: 65%;
+  animation: orb-pulse 7s ease-in-out infinite reverse;
+}
+
+/* ─── Keyframes ──────────────────────────────────── */
+@keyframes orb-pulse {
+  0%,  100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1);    }
+  50%        { opacity: 1;   transform: translate(-50%, -50%) scale(1.12); }
+}
